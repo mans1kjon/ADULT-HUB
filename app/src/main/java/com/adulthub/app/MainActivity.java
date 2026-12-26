@@ -40,7 +40,7 @@ public class MainActivity extends Activity {
                 byte[] buf=new byte[1024]; int n; while((n=in.read(buf))!=-1)out.write(buf,n);
                 JSONObject result=new JSONObject(out.toString("UTF-8"));
                 String query=result.optString("query_status");
-                if("ok".equals(query) && result.optInt("urls",0)>0)
+                if("ok".equals(query) && result.optJSONArray("urls")!=null && result.optJSONArray("urls").length()>0)
                     return "{\"status\":\"warning\",\"message\":\"URLhaus сообщает о вредоносных URL на этом хосте. Не открывайте сайт.\"}";
                 if("no_results".equals(query))
                     return "{\"status\":\"no_known_threat\",\"message\":\"URLhaus не нашёл известных записей для хоста. Это не гарантия безопасности.\"}";
