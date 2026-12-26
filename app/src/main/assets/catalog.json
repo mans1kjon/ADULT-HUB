@@ -1,0 +1,24 @@
+{
+  "updated": "2026-12-26",
+  "version": 1,
+  "providers": [
+    {
+      "id": "google",
+      "name": "Google",
+      "url": "https://www.google.com/search?q=",
+      "category": "Веб-поиск"
+    },
+    {
+      "id": "bing",
+      "name": "Bing",
+      "url": "https://www.bing.com/search?q=",
+      "category": "Веб-поиск"
+    },
+    {
+      "id": "duck",
+      "name": "DuckDuckGo",
+      "url": "https://duckduckgo.com/?q=",
+      "category": "Приватный поиск"
+    }
+  ]
+}
