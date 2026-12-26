@@ -10,6 +10,31 @@ h1{font-size:30px;line-height:1.1;margin:10px 0}.sub{color:var(--muted);line-hei
 input,select{width:100%;background:#0d0a14;border:1px solid #49335c;border-radius:12px;padding:13px;color:white;font-size:15px;margin:7px 0;outline:none}input:focus,select:focus{border-color:var(--pink)}
 button{border:0;border-radius:12px;background:linear-gradient(100deg,var(--pink),var(--violet));color:white;font-weight:800;font-size:14px;padding:13px 15px;margin-top:7px;cursor:pointer}button.secondary{background:#30223e;color:#f9eaff;border:1px solid #563a69}button.danger{background:#54203b;color:#ffd9e9;border:1px solid #9b3a67}button.small{padding:8px 11px;margin:0;font-size:12px}
 .row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}.row button{white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.tile{background:#171020;border:1px solid var(--line);border-radius:16px;padding:15px;min-height:95px}.tile b{display:block;margin:7px 0 4px}.tile small,.notice{color:var(--muted);line-height:1.45}.ico{font-size:24px;color:var(--pink)}.section{font-size:18px;font-weight:850;margin:24px 0 9px}.hidden{display:none!important}.notice{font-size:12px}.list{padding:0;list-style:none;margin:0}.list li{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:11px 0;border-bottom:1px solid #30243b}.list li:last-child{border:0}.list .meta{min-width:0;overflow-wrap:anywhere}.list button{flex-shrink:0}.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:sticky;bottom:8px;background:#100b18ed;border:1px solid var(--line);border-radius:16px;padding:7px;margin-top:22px;backdrop-filter:blur(12px)}.nav button{background:transparent;color:#c7b5d4;padding:10px 2px;margin:0;font-size:12px}.nav button.active{color:#ff55a7;background:#2a1630}.hero{border-radius:18px;background:linear-gradient(110deg,#321043,#151020 60%,#36102c);border:1px solid #71305f;padding:20px}.hero strong{color:#ff5bad}.badge{display:inline-block;border-radius:20px;background:#3b1b42;color:#ffc8e8;padding:5px 9px;font-size:11px}.empty{padding:16px;color:var(--muted);text-align:center}.check{display:flex;align-items:center;gap:9px}.check input{width:auto;margin:0}
+
+/* ADULT HUB premium redesign */
+:root{--bg:#08060d;--panel:#15101e;--panel2:#211329;--line:#51304f;--muted:#c0adc8;--pink:#ff3c9b;--violet:#a45cff;--txt:#fff7fc}
+body{background:radial-gradient(ellipse at 12% 2%,#54133d88 0,transparent 35%),radial-gradient(ellipse at 95% 24%,#3c1a6b88 0,transparent 38%),linear-gradient(160deg,#08060d,#100917 55%,#09060e);background-attachment:fixed}
+.wrap{max-width:820px;padding:20px 16px 42px}
+.top{margin:8px 0 25px}.brand{font-size:27px;letter-spacing:3px;text-shadow:0 0 22px #ff278d55}.tag{background:#ff278d16;border-color:#ff5ba4;color:#ffd6e9;letter-spacing:1.5px;font-weight:800}
+.hero{position:relative;overflow:hidden;min-height:250px;padding:26px 23px;border-radius:25px;border:1px solid #9b3e78;background:radial-gradient(ellipse at 78% 40%,#ff3d9b55,transparent 38%),radial-gradient(ellipse at 90% 100%,#7540d966,transparent 48%),linear-gradient(125deg,#35102f,#1b1026 55%,#100c1c);box-shadow:0 22px 60px #0008,inset 0 1px #ffffff19}
+.hero:before{content:"";position:absolute;width:205px;height:205px;border:1px solid #ff9acb77;border-radius:50%;right:-34px;top:20px;box-shadow:0 0 0 17px #ff6eb00c,0 0 0 36px #ff6eb008,0 0 55px #f14a9a55;animation:halo 7s ease-in-out infinite}
+.hero:after{content:"18+";position:absolute;right:25px;bottom:16px;font-size:66px;font-weight:1000;letter-spacing:-5px;color:#ffffff0b;text-shadow:0 0 30px #ff5fa522}
+.hero>*{position:relative;z-index:1}.hero h1{font-size:clamp(34px,8vw,48px);letter-spacing:-1.8px;margin:16px 0 9px;max-width:430px}.hero strong{background:linear-gradient(90deg,#ff9acb,#ff3c9b,#c28bff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero .sub{max-width:330px;color:#e4cddd}
+.badge{background:#ff3b9b22;border:1px solid #ff80bd66;color:#ffd7e9;letter-spacing:1.2px;font-weight:800}
+.panel{background:linear-gradient(145deg,#21152dF2,#120d1cf5);border:1px solid #573451;border-radius:22px;box-shadow:0 16px 40px #0006,inset 0 1px #ffffff0a;padding:19px}
+input,select{background:#0d0914;border:1px solid #523450;border-radius:14px;padding:15px;transition:border .2s,box-shadow .2s}input:focus,select:focus{border-color:#ff5aa8;box-shadow:0 0 0 3px #ff3c9b22}
+button{background:linear-gradient(105deg,#ff278d,#a14dff);box-shadow:0 7px 20px #d42d8733;transition:transform .18s,filter .18s,box-shadow .18s}button:active{transform:scale(.97)}button.secondary{box-shadow:none}
+.section{font-size:20px;letter-spacing:-.3px;margin:27px 0 12px}
+.grid{gap:12px}.tile{position:relative;overflow:hidden;min-height:125px;padding:17px;border-radius:19px;background:linear-gradient(145deg,#24162e,#15101d 72%);border:1px solid #52334f;box-shadow:0 10px 25px #0004;transition:transform .22s,border-color .22s,box-shadow .22s;cursor:pointer}
+.tile:after{content:"";position:absolute;width:100px;height:100px;right:-45px;bottom:-54px;border-radius:50%;background:#f72d9630;filter:blur(4px)}
+.tile:hover{transform:translateY(-3px);border-color:#e95aa5;box-shadow:0 14px 30px #0007,0 0 24px #ed399322}
+.ico{font-size:27px;text-shadow:0 0 18px #ff3c9b88}.tile b{font-size:15px;letter-spacing:.1px}.tile small{color:#c9b5d1}
+.nav{bottom:10px;border-radius:19px;background:#100b18eF;border-color:#573451;box-shadow:0 10px 34px #0009;backdrop-filter:blur(18px)}
+.nav button{box-shadow:none;border-radius:12px;font-weight:700}.nav button.active{background:linear-gradient(135deg,#ff278d2b,#a14dff24);color:#ff8bc0}
+.list li{padding:13px 0;border-color:#39263e}.list b{font-size:14px}
+@keyframes halo{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.07);opacity:1}}
+@media(max-width:420px){.hero{min-height:230px;padding:22px 18px}.hero:before{right:-75px;top:25px}.tile{min-height:118px;padding:14px}.grid{gap:9px}.wrap{padding-left:13px;padding-right:13px}}
+
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand">ADULT <span>HUB</span></div><div class="tag">PRIVATE • 18+</div></header>
 <section id="gate" class="panel"><span class="pill">ВОЗРАСТНОЕ ПОДТВЕРЖДЕНИЕ</span><h1>Добро пожаловать</h1><p class="sub">Приватная оболочка для веб-навигации. Продолжая, вы подтверждаете, что вам исполнилось 18 лет и использование сервиса разрешено законом в вашей стране.</p>
@@ -18,7 +43,7 @@ button{border:0;border-radius:12px;background:linear-gradient(100deg,var(--pink)
 <div id="login" class="hidden"><p class="sub">Введите PIN-код.</p><input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN-код"></div>
 <button id="continue" style="width:100%">Продолжить</button><p class="notice">Возраст подтверждается самостоятельно, документы не проверяются. PIN — базовая локальная блокировка устройства, не гарантия абсолютной защиты.</p></section>
 <main id="home" class="hidden">
-<div class="hero"><span class="badge">18+ • ЛИЧНОЕ ПРОСТРАНСТВО</span><h1>Твой приватный<br><strong>медиахаб.</strong></h1><p class="sub">Поиск в интернете, закладки и история — в одном месте.</p></div>
+<div class="hero"><span class="badge">18+ • PREMIUM PRIVATE EXPERIENCE</span><h1>Территория<br><strong>взрослого стиля.</strong></h1><p class="sub">Эстетика, приватность и удобная навигация в одном пространстве.</p></div>
 <div class="panel"><b>Быстрый поиск</b><div class="row"><input id="query" placeholder="Поиск сайтов и видео…" autocomplete="off"><button id="search">Найти</button></div><select id="engine"><option value="google">Google</option><option value="bing">Bing</option><option value="duck">DuckDuckGo</option></select><p class="notice">Результаты выдаёт выбранная поисковая система. ADULT HUB не загружает, не хранит и не распространяет медиаконтент.</p></div>
 <div class="section">Быстрые разделы</div><div class="grid">
 <div class="tile" data-page="catalog"><div class="ico">▦</div><b>Каталог поиска</b><small>Выбрать поисковый сервис</small></div>
