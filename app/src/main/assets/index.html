@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12"><title>ADULT HUB</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#141a27;--line:#283044;--muted:#9aa4b6;--accent:#bd91ff;--txt:#f4f3fa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#302044 0,transparent 40%),var(--bg);color:var(--txt);font:15px system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:720px;margin:auto;padding:22px 17px 45px}.top{display:flex;justify-content:space-between;align-items:center;margin:5px 0 30px}.brand{font-weight:900;letter-spacing:2px;font-size:21px}.brand span{color:var(--accent)}.tag,.pill{font-size:11px;border:1px solid #61477e;color:#decaff;border-radius:20px;padding:6px 10px}
+h1{font-size:32px;line-height:1.12;margin:12px 0}.sub{color:var(--muted);line-height:1.55}.panel{background:linear-gradient(145deg,#191f30,#111622);border:1px solid var(--line);border-radius:19px;padding:18px;margin:16px 0;box-shadow:0 12px 35px #0004}
+input:not([type=checkbox]){width:100%;background:#0b101a;border:1px solid #30394d;border-radius:12px;padding:14px;color:white;font-size:15px;margin:8px 0;outline:none}input:focus{border-color:var(--accent)}
+button{width:100%;padding:13px 16px;border:0;border-radius:12px;background:var(--accent);color:#170f21;font-weight:800;font-size:14px;margin-top:8px}button.secondary{background:#252c3d;color:#f0eff7}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:14px}.tile{background:#151b29;border:1px solid var(--line);border-radius:15px;padding:16px;min-height:105px}.tile b{display:block;margin:8px 0 4px}.tile small,.notice{color:var(--muted);line-height:1.5}.ico{font-size:23px}.section{font-size:18px;margin:25px 0 8px}.row{display:flex;gap:8px}.row input{flex:1;min-width:0}.row button{width:auto;white-space:nowrap}.hidden{display:none!important}.notice{font-size:12px}.list{padding:0;list-style:none}.list li{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.list button{width:auto;margin:0;padding:8px 11px}
+</style></head><body><div class="wrap">
+<header class="top"><div class="brand">ADULT <span>HUB</span></div><div class="tag">PRIVATE • 18+</div></header>
+<section id="gate" class="panel"><div class="pill">ВОЗРАСТНОЕ ПОДТВЕРЖДЕНИЕ</div><h1>Добро пожаловать</h1>
+<p class="sub">Приватная оболочка для веб-навигации. Продолжая, вы подтверждаете, что вам исполнилось 18 лет и использование сервиса разрешено законом в вашей стране.</p>
+<label><input id="adult" type="checkbox"> Мне исполнилось 18 лет</label>
+<div id="setup" class="hidden"><p class="sub">Создайте PIN-код приложения.</p><input id="newPin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN — 4–8 цифр"></div>
+<div id="login" class="hidden"><p class="sub">Введите PIN-код.</p><input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN-код"></div>
+<button id="continue">Продолжить</button><p class="notice">Это подтверждение не проверяет личность или возраст документально. PIN — базовая локальная блокировка, а не защита уровня Android Keystore.</p></section>
+<main id="home" class="hidden"><h1>Твой приватный<br>медиахаб.</h1><p class="sub">Поиск, быстрый доступ и локальная история.</p>
+<div class="panel"><b>Поиск в интернете</b><div class="row"><input id="query" placeholder="Введите запрос…" autocomplete="off"><button id="search">Найти</button></div><p class="notice">Откроется стандартная страница поиска. Результаты и доступность определяет поисковый сервис и законодательство.</p></div>
+<div class="section">Разделы</div><div class="grid">
+<div class="tile"><div class="ico">◈</div><b>Каталог</b><small>Подборка проверенных HTTPS-источников ещё не подключена.</small></div>
+<div class="tile"><div class="ico">⌕</div><b>Поиск видео</b><small>Доступен через обычный веб-поиск.</small></div>
+<div class="tile"><div class="ico">☆</div><b>Избранное</b><small>Функция будет подключена в следующем этапе.</small></div>
+<div class="tile"><div class="ico">◷</div><b>История</b><small id="histCount">0 посещений</small></div></div>
+<div class="section">Каталог источников</div><div class="panel"><p class="sub">Каталог пока пуст: непроверенные сайты не добавляются автоматически. Пользовательское добавление сайтов отключено. Приложение не размещает и не раздаёт медиаконтент.</p><span class="pill">ОЖИДАЕТ ПРОВЕРЕННЫЙ ИСТОЧНИК</span></div>
+<div class="section">Недавняя история</div><ul id="history" class="list"><li class="notice">История пока пуста.</li></ul><button class="secondary" id="lock">Заблокировать</button></main>
+</div><script>
+const $=id=>document.getElementById(id);let mode='setup';
+function hash(v){let h=2166136261;for(let i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619)}return String(h>>>0)}
+function gate(){ $('gate').classList.remove('hidden');$('home').classList.add('hidden');const exists=localStorage.getItem('ah_pin');mode=exists?'login':'setup';$('setup').classList.toggle('hidden',!!exists);$('login').classList.toggle('hidden',!exists);$('continue').textContent=exists?'Открыть':'Создать PIN'}
+function historyRender(){let h=JSON.parse(localStorage.getItem('ah_history')||'[]');$('histCount').textContent=h.length+' посещений';$('history').innerHTML=h.length?h.slice(0,10).map(x=>'<li><span>'+safe(x.q)+'</span><button data-u="'+encodeURIComponent(x.u)+'">Открыть</button></li>').join(''):'<li class="notice">История пока пуста.</li>';document.querySelectorAll('#history button').forEach(b=>b.onclick=()=>location.href=decodeURIComponent(b.dataset.u))}
+function safe(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('continue').onclick=()=>{if(!$('adult').checked){alert('Подтвердите возраст 18+.');return}if(mode==='setup'){let p=$('newPin').value;if(!/^\d{4,8}$/.test(p)){alert('PIN должен быть длиной 4–8 цифр.');return}localStorage.setItem('ah_pin',hash(p))}else if(hash($('pin').value)!==localStorage.getItem('ah_pin')){alert('Неверный PIN.');return}$('gate').classList.add('hidden');$('home').classList.remove('hidden');historyRender()};
+function search(){let q=$('query').value.trim();if(!q)return;let u='https://www.google.com/search?q='+encodeURIComponent(q);let h=JSON.parse(localStorage.getItem('ah_history')||'[]');h.unshift({q,u});localStorage.setItem('ah_history',JSON.stringify(h.slice(0,30)));location.href=u}
+$('search').onclick=search;$('query').addEventListener('keydown',e=>{if(e.key==='Enter')search()});$('lock').onclick=gate;gate();
+</script></body></html>
