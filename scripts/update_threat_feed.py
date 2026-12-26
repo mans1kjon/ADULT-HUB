@@ -1,4 +1,4 @@
-import json, urllib.request, datetime, pathlib, sys
+import json, urllib.request, urllib.parse, datetime, pathlib, sys
 url = "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt"
 req = urllib.request.Request(url, headers={"User-Agent":"ADULT-HUB-SecurityFeed/1.0"})
 with urllib.request.urlopen(req, timeout=30) as response:
