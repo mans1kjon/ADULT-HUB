@@ -63,7 +63,7 @@ public class MainActivity extends Activity {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request){return assetLoader.shouldInterceptRequest(request.getUrl());}
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request){
                 String scheme=request.getUrl().getScheme(); String host=request.getUrl().getHost();
-                return scheme==null || !scheme.equalsIgnoreCase("https") || (host!=null && !host.equals("appassets.androidplatform.net"));
+                return scheme==null || !scheme.equalsIgnoreCase("https");
             }
         });
         webView.loadUrl("https://appassets.androidplatform.net/assets/index.html");
