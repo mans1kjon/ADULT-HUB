@@ -1,24 +1,61 @@
 {
+  "version": 2,
   "updated": "2026-12-26",
-  "version": 1,
   "providers": [
     {
       "id": "google",
       "name": "Google",
       "url": "https://www.google.com/search?q=",
-      "category": "Веб-поиск"
+      "category": "Поиск"
     },
     {
       "id": "bing",
       "name": "Bing",
       "url": "https://www.bing.com/search?q=",
-      "category": "Веб-поиск"
+      "category": "Поиск"
     },
     {
       "id": "duck",
       "name": "DuckDuckGo",
       "url": "https://duckduckgo.com/?q=",
       "category": "Приватный поиск"
+    }
+  ],
+  "sites": [
+    {
+      "id": "ph",
+      "name": "Pornhub",
+      "url": "https://www.pornhub.com/",
+      "category": "Видео для взрослых",
+      "ageGate": true
+    },
+    {
+      "id": "xv",
+      "name": "XVideos",
+      "url": "https://www.xvideos.com/",
+      "category": "Видео для взрослых",
+      "ageGate": true
+    },
+    {
+      "id": "xh",
+      "name": "xHamster",
+      "url": "https://xhamster.com/",
+      "category": "Видео для взрослых",
+      "ageGate": true
+    },
+    {
+      "id": "yh",
+      "name": "YouPorn",
+      "url": "https://www.youporn.com/",
+      "category": "Видео для взрослых",
+      "ageGate": true
+    },
+    {
+      "id": "of",
+      "name": "OnlyFans",
+      "url": "https://onlyfans.com/",
+      "category": "Платформа авторов",
+      "ageGate": true
     }
   ]
 }
